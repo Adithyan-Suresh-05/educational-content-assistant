@@ -332,6 +332,8 @@ if 'show_confetti' not in st.session_state:
     st.session_state.show_confetti = False
 if 'generation_count' not in st.session_state:
     st.session_state.generation_count = 0
+if 'current_page' not in st.session_state:
+    st.session_state.current_page = "🏠 Dashboard"
 
 # Header with animation
 st.markdown('<div class="main-header">🎓 Educational Content Assistant Pro</div>', unsafe_allow_html=True)
@@ -353,12 +355,19 @@ with st.sidebar:
     
     st.divider()
     
+    # Navigation menu - store selection in session state
+    if 'menu_selection' not in st.session_state:
+        st.session_state.menu_selection = 0
+    
+    menu_options = ["🏠 Dashboard", "📖 Lessons", "❓ Quizzes", "📚 Study Guides", "📝 Assignments", "⭐ Smart Adapt", "📊 Analytics", "⚙️ Settings"]
+    
     selected = option_menu(
         menu_title="Navigation",
-        options=["🏠 Dashboard", "📖 Lessons", "❓ Quizzes", "📚 Study Guides", "📝 Assignments", "⭐ Smart Adapt", "📊 Analytics", "⚙️ Settings"],
+        options=menu_options,
         icons=["house-fill", "book-fill", "question-circle-fill", "journal-text", "clipboard-check", "stars", "graph-up", "gear-fill"],
         menu_icon="list",
-        default_index=0,
+        default_index=st.session_state.menu_selection,
+        key="navigation_menu",
         styles={
             "container": {"padding": "0!important", "background-color": "transparent"},
             "icon": {"color": "#667eea", "font-size": "18px"},
@@ -377,6 +386,9 @@ with st.sidebar:
             },
         }
     )
+    
+    # Store the current selection index
+    st.session_state.menu_selection = menu_options.index(selected)
     
     st.divider()
     
@@ -467,7 +479,7 @@ if selected == "🏠 Dashboard":
             </div>
         """, unsafe_allow_html=True)
         if st.button("Create Lesson", key="dash_lesson", use_container_width=True):
-            st.session_state.selected = "📖 Lessons"
+            st.session_state.menu_selection = 1  # Index of "📖 Lessons"
             st.rerun()
     
     with col2:
@@ -481,7 +493,7 @@ if selected == "🏠 Dashboard":
             </div>
         """, unsafe_allow_html=True)
         if st.button("Create Quiz", key="dash_quiz", use_container_width=True):
-            st.session_state.selected = "❓ Quizzes"
+            st.session_state.menu_selection = 2  # Index of "❓ Quizzes"
             st.rerun()
     
     with col3:
@@ -495,7 +507,7 @@ if selected == "🏠 Dashboard":
             </div>
         """, unsafe_allow_html=True)
         if st.button("Try It Now", key="dash_adapt", use_container_width=True):
-            st.session_state.selected = "⭐ Smart Adapt"
+            st.session_state.menu_selection = 5  # Index of "⭐ Smart Adapt"
             st.rerun()
     
     st.markdown("<br>", unsafe_allow_html=True)
@@ -560,7 +572,6 @@ if selected == "🏠 Dashboard":
             </div>
         """, unsafe_allow_html=True)
 
-elif selected == "📖 Lessons":
 elif selected == "📖 Lessons":
     st.markdown("""
         <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
@@ -801,8 +812,16 @@ elif selected == "❓ Quizzes":
                     mime="text/markdown"
                 )
 
-elif selected == "Study Guides":
-    st.markdown("## 📚 Generate Study Guide")
+elif selected == "📚 Study Guides":
+    st.markdown("""
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                    padding: 2rem; border-radius: 15px; color: white; margin-bottom: 2rem;">
+            <h1 style="margin: 0; font-size: 2.5rem;">📚 Study Guide Generator</h1>
+            <p style="font-size: 1.1rem; margin-top: 0.5rem; opacity: 0.95;">
+                Create comprehensive study guides with detailed notes and practice questions
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
     
     with st.form("study_guide_form"):
         col1, col2 = st.columns(2)
@@ -861,8 +880,16 @@ elif selected == "Study Guides":
                 mime="text/markdown"
             )
 
-elif selected == "Assignments":
-    st.markdown("## 📝 Generate Assignment")
+elif selected == "📝 Assignments":
+    st.markdown("""
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                    padding: 2rem; border-radius: 15px; color: white; margin-bottom: 2rem;">
+            <h1 style="margin: 0; font-size: 2.5rem;">📝 Assignment Generator</h1>
+            <p style="font-size: 1.1rem; margin-top: 0.5rem; opacity: 0.95;">
+                Create comprehensive assignments with detailed rubrics and requirements
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
     
     with st.form("assignment_form"):
         col1, col2 = st.columns(2)
