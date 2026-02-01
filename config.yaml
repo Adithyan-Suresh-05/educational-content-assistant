@@ -1,0 +1,86 @@
+# Educational Content Assistant - Default Configuration
+
+# Application Settings
+app:
+  name: "Educational Content Assistant"
+  version: "0.1.0"
+  environment: "development"
+  debug: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+
+# AI Provider Settings
+ai:
+  provider: "mock"  # Options: openai, anthropic, mock
+  temperature: 0.7
+  max_tokens: 2000
+  timeout: 30
+  
+  # OpenAI specific
+  openai:
+    model: "gpt-3.5-turbo"
+    api_key: null
+  
+  # Anthropic specific
+  anthropic:
+    model: "claude-3-sonnet-20240229"
+    api_key: null
+
+# Cache Settings
+cache:
+  enabled: true
+  ttl: 3600  # 1 hour in seconds
+  max_size: 1000
+  directory: "./cache"
+
+# Output Settings
+output:
+  directory: "./output"
+  formats:
+    - "markdown"
+    - "json"
+  default_format: "markdown"
+
+# Content Generation Defaults
+content:
+  lesson_plan:
+    default_duration: "45 minutes"
+    include_standards: false
+    include_differentiation: true
+  
+  quiz:
+    default_questions: 10
+    default_difficulty: "intermediate"
+    question_types:
+      - "multiple_choice"
+      - "true_false"
+      - "short_answer"
+  
+  study_guide:
+    include_diagrams: true
+    include_practice: true
+  
+  assignment:
+    include_rubric: true
+    default_points: 100
+
+# Adaptation Settings (Creative Feature)
+adaptation:
+  enabled: true
+  levels:
+    - "below"
+    - "at"
+    - "above"
+  include_multi_sensory: true
+  include_assessments: true
+
+# Feature Flags
+features:
+  batch_processing: true
+  export_pdf: false
+  export_docx: false
+  api_mode: false
