@@ -26,11 +26,23 @@ class AIProviderFactory:
         provider_type = ai_config.get("provider", "mock")
         
         if provider_type == "openai":
-            from .openai_provider import OpenAIProvider
-            return OpenAIProvider(ai_config.get("openai", {}))
+            try:
+                from .openai_provider import OpenAIProvider
+                return OpenAIProvider(ai_config.get("openai", {}))
+            except ImportError:
+                print("⚠ OpenAI provider not available. Install with: pip install openai")
+                print("  Using mock provider instead.")
+                from .mock_provider import MockProvider
+                return MockProvider()
         elif provider_type == "anthropic":
-            from .anthropic_provider import AnthropicProvider
-            return AnthropicProvider(ai_config.get("anthropic", {}))
+            try:
+                from .anthropic_provider import AnthropicProvider
+                return AnthropicProvider(ai_config.get("anthropic", {}))
+            except ImportError:
+                print("⚠ Anthropic provider not available. Install with: pip install anthropic")
+                print("  Using mock provider instead.")
+                from .mock_provider import MockProvider
+                return MockProvider()
         elif provider_type == "mock":
             from .mock_provider import MockProvider
             return MockProvider()
