@@ -22,15 +22,16 @@ class AIProviderFactory:
         Returns:
             AI provider instance
         """
-        ai_config = config.get("ai_provider", {})
+        # Support both 'ai' and 'ai_provider' keys for backward compatibility
+        ai_config = config.get("ai", config.get("ai_provider", {}))
         provider_type = ai_config.get("provider", "mock")
         
         if provider_type == "openai":
             try:
                 from .openai_provider import OpenAIProvider
                 return OpenAIProvider(ai_config.get("openai", {}))
-            except ImportError:
-                print("⚠ OpenAI provider not available. Install with: pip install openai")
+            except (ImportError, ValueError) as e:
+                print(f"⚠ OpenAI provider error: {str(e)}")
                 print("  Using mock provider instead.")
                 from .mock_provider import MockProvider
                 return MockProvider()
@@ -38,8 +39,8 @@ class AIProviderFactory:
             try:
                 from .anthropic_provider import AnthropicProvider
                 return AnthropicProvider(ai_config.get("anthropic", {}))
-            except ImportError:
-                print("⚠ Anthropic provider not available. Install with: pip install anthropic")
+            except (ImportError, ValueError) as e:
+                print(f"⚠ Anthropic provider error: {str(e)}")
                 print("  Using mock provider instead.")
                 from .mock_provider import MockProvider
                 return MockProvider()
